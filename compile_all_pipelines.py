@@ -7,7 +7,7 @@ import os
 import sys
 
 # Add the project root to path
-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+project_root = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, project_root)
 
 from kfp import compiler
@@ -39,7 +39,8 @@ def compile_all_pipelines():
     for pipeline_func, filename in pipelines:
         output_path = os.path.join(output_dir, filename)
         
-        print(f"\nCompiling: {pipeline_func.__name__}")
+        pipeline_name = getattr(pipeline_func, 'name', getattr(pipeline_func, '__name__', str(pipeline_func)))
+        print(f"\nCompiling: {pipeline_name}")
         print(f"Output: {output_path}")
         
         try:
